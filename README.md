@@ -1,48 +1,30 @@
 # Omnicrafter
 
-**A live generative-AI crafting game: combine ideas, discover new items and build a shared world.**
+**A live browser game where players use generative AI to discover, collect, and trade cards in a shared crafting world.**
 
-[Play Omnicrafter](https://omnicrafter.io) · [Luca Wheeler](https://github.com/lucatwheeler)
+[Play Omnicrafter](https://omnicrafter.io/) · [Browse recent discoveries](https://omnicrafter.io/discoveries)
 
-**Role:** Founder & CEO; co-founded and engineered the product · **Status:** live · **Source:** proprietary
+Co-founder, CEO, and engineer · [Luca Wheeler](https://github.com/lucatwheeler)
 
-![Omnicrafter gameplay](assets/gameplay.png)
+![Omnicrafter’s crafting interface](assets/gameplay.png)
+
+## The game
+
+Drag two cards together to discover what they make. A new pairing can produce a card with an AI-generated name, lore, and pixel art. The game credits first discoveries to the players who made them and lets other players craft their own serial-numbered copies to collect or trade. Players can experiment solo, race to a target in a 1v1 duel, or craft together on a live shared canvas.
+
+## Engineering the shared world
+
+**Share recipes across the game.** The first successful result for a new pair becomes a recipe in the shared crafting graph. Everyone who tries that pair later gets the same result. Concurrent attempts can share the same generation work, and resolved pairs skip model calls when replayed. New recipes can also lead to existing cards, so the recipe graph can grow independently of the card catalog.
+
+**Keep crafting responsive as the catalog grows.** The React and Vite client uses a Node.js and Express server with SQLite persistence and WebSocket multiplayer. Image processing and expensive leaderboard queries run in worker threads to keep that work off the server’s main event loop. Collection artwork loads separately from account data so opening the game doesn’t have to ship every image in a player’s collection.
 
 ## Product scale
 
-Project administration figures supplied as of December 3, 2026:
+Project analytics as of December 3, 2026.
 
-- **11,100+ player accounts**, including guest accounts; this is not a count of verified unique people.
-- **5,200+ hours of gameplay.**
-- **120,000+ unique AI-generated items.**
-- **1.58 million distinct combinations.**
+- **11,100+ player accounts**, including guests
+- **5,200+ hours** of gameplay
+- **120,000+ items** in the shared crafting catalog
+- **1.58 million distinct combinations**
 
-## What the product does
-
-Players combine cards to discover new concepts. New combinations can generate names, lore and pixel art; discoveries enter a persistent shared graph. Collectible serial numbers, personal collections and real-time multiplayer give the generated content a lasting place in the game.
-
-## Engineering
-
-- **React / Vite** client; **Node.js / Express** server; **SQLite** persistence.
-- **WebSocket multiplayer** with server-side ownership validation.
-- Multi-provider language and image generation, with globally persistent combination caching.
-- Passkey authentication and persistent account sessions.
-- Automated build, integration-test and browser checks in GitHub Actions; CI-gated deployment.
-- Cross-platform application tooling with Capacitor.
-
-```mermaid
-flowchart LR
-    P[Player] --> C[React game client]
-    C <--> S[Game API & WebSocket server]
-    S <--> D[Persistent world & combination cache]
-    S -->|New combinations| G[Generation providers]
-    G --> D
-```
-
-## A product decision that shapes the architecture
-
-Generation is shared across players: a previously resolved combination can be served from the global cache instead of requesting it again. This links discovery mechanics to operating costs. Cost still depends on new combinations, model pricing and operating behavior; cached generation does not make the whole service free.
-
-## About this repository
-
-This public showcase contains a gameplay image already used on the portfolio and a high-level technical overview. Commercial source, deployment configuration, private telemetry and player data remain private. This is not a source distribution or a claim that the game is open source.
+This repository is a public showcase. The game’s source code is proprietary.
